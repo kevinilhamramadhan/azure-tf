@@ -1,0 +1,32 @@
+# State dan plan berisi ID, IP, dan atribut sensitif -> jangan pernah di-commit.
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+plan.log
+crash.log
+crash.*.log
+
+# Cache provider/modul (dibuat ulang oleh `terraform init`).
+.terraform/
+
+# File override lokal (dipakai sementara, tidak untuk dibagikan).
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Variabel rahasia/lokal. terraform.tfvars & common.tfvars SENGAJA di-commit karena tidak berisi rahasia.
+*.auto.tfvars
+secret*.tfvars
+.terraformrc
+terraform.rc
+
+# Contoh resmi lama yang tidak dipakai (bukan bagian dari repo ini).
+/00-foundation/
+
+# Lock file hanya untuk root module (stacks/). Modul reusable tidak mengunci versi provider.
+modules/**/.terraform.lock.hcl
+
+# File lama dari contoh awal folder ini.
+/common.tfvars
